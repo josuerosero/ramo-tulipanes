@@ -1,0 +1,12 @@
+PROYECTO: RAMO DE TULIPANES
+
+1. Sube el archivo index.html a la raíz de un repositorio público de GitHub.
+2. Para añadir música, sube también tu archivo MP3 a la raíz y ponle exactamente este nombre: musica.mp3
+3. En GitHub abre Settings > Pages.
+4. En Build and deployment selecciona Deploy from a branch.
+5. Selecciona la rama main y la carpeta /(root), pulsa Save.
+6. Espera un momento y abre la dirección que GitHub Pages te muestre.
+
+La música empieza al tocar el botón ♫ ACTIVAR MÚSICA, porque los navegadores de celular no permiten reproducir audio automáticamente sin interacción.
+
+Nombre visible: CRAXKERCITO
