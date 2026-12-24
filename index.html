@@ -1,10 +1,15 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#080609"><title>Un ramo para ti</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080609">
+<title>ILOVIU MI ÑAÑITAAP</title>
+
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080609;color:#fff;font-family:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080609;color:#fff;font-family:Georgia,'Times New Roman',serif}
 body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 42%,#29121d 0,#100a10 42%,#050407 100%)}
 .scene{position:relative;width:min(100vw,56.25vh);height:min(100vh,177.78vw);max-height:100dvh;overflow:hidden;isolation:isolate;background:radial-gradient(ellipse at 50% 42%,rgba(110,34,63,.24),transparent 56%)}
 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
@@ -13,7 +18,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 .art{position:absolute;inset:7% 3% 12%;width:94%;height:81%;filter:drop-shadow(0 12px 30px #0009);animation:appear 2s ease both}
 @keyframes appear{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
 .tulip{transform-box:fill-box;transform-origin:bottom center;animation:sway 4.8s ease-in-out infinite alternate}
-.tulip:nth-of-type(2n){animation-duration:5.7s;animation-delay:-1.7s}.tulip:nth-of-type(3n){animation-duration:4.2s;animation-delay:-2.5s}
+.tulip:nth-of-type(2n){animation-duration:5.7s;animation-delay:-1.7s}
+.tulip:nth-of-type(3n){animation-duration:4.2s;animation-delay:-2.5s}
 @keyframes sway{from{transform:rotate(-1.8deg)}to{transform:rotate(1.8deg)}}
 .petal{position:absolute;width:13px;height:20px;border-radius:100% 0 100% 0;background:linear-gradient(145deg,#ffd5df,#e65a88);opacity:0;animation:fall linear infinite;filter:drop-shadow(0 0 5px #f58cac66)}
 @keyframes fall{0%{transform:translate3d(0,-8vh,0) rotate(0);opacity:0}10%{opacity:.85}90%{opacity:.55}100%{transform:translate3d(50px,110vh,0) rotate(390deg);opacity:0}}
@@ -22,29 +28,79 @@ canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 h1{font-size:clamp(25px,6vw,39px);font-weight:400;letter-spacing:.04em;margin:9px 0 7px;color:#ffe9ef;text-shadow:0 0 22px #f47ca555}
 .sub{font:12px Arial,sans-serif;letter-spacing:.12em;color:#cbaeb8}
 .controls{position:absolute;top:18px;right:18px;z-index:4}
-button{border:1px solid #e6a4ba66;background:#1b1018aa;color:#f8dce6;border-radius:30px;padding:10px 14px;font:11px Arial,sans-serif;letter-spacing:.08em;backdrop-filter:blur(8px)}button:active{transform:scale(.97)}
+button{border:1px solid #e6a4ba66;background:#1b1018aa;color:#f8dce6;border-radius:30px;padding:10px 14px;font:11px Arial,sans-serif;letter-spacing:.08em;backdrop-filter:blur(8px)}
+button:active{transform:scale(.97)}
 .signature{position:absolute;bottom:2%;width:100%;text-align:center;font:9px Arial,sans-serif;letter-spacing:.18em;color:#8f7782}
 @media(min-width:700px){.scene{border:1px solid #ffffff12;box-shadow:0 25px 100px #000}}
-</style></head>
-<body><main class="scene" aria-label="Ramo de tulipanes rosados animado">
-<div class="glow"></div><div class="controls"><button id="musicBtn" type="button">♫ ACTIVAR MÚSICA</button></div>
+</style>
+</head>
+
+<body>
+<main class="scene" aria-label="Ramo de tulipanes rosados animado">
+<div class="glow"></div>
+
+<div class="controls">
+<button id="musicBtn" type="button">♫ ACTIVAR MÚSICA</button>
+</div>
+
 <canvas id="stars"></canvas>
+
 <svg class="art" viewBox="0 0 600 1000" role="img" aria-label="Un ramo de tulipanes rosados envuelto en papel">
 <defs>
- <linearGradient id="paper" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8e8d5"/><stop offset=".48" stop-color="#c6a38f"/><stop offset="1" stop-color="#795b59"/></linearGradient>
- <linearGradient id="paper2" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#fff0df"/><stop offset="1" stop-color="#b58d7d"/></linearGradient>
- <linearGradient id="stem" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#243f2b"/><stop offset=".5" stop-color="#88a66b"/><stop offset="1" stop-color="#304b2c"/></linearGradient>
- <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe0e7"/><stop offset=".42" stop-color="#f58eae"/><stop offset="1" stop-color="#c73569"/></linearGradient>
- <linearGradient id="pink2" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff0ed"/><stop offset=".45" stop-color="#f6a0b5"/><stop offset="1" stop-color="#d84d78"/></linearGradient>
- <linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#a6bd7c"/><stop offset=".45" stop-color="#527647"/><stop offset="1" stop-color="#203d2b"/></linearGradient>
- <filter id="soft"><feGaussianBlur stdDeviation="9"/></filter>
- <g id="flower"><path d="M0 0 C-4 -35 -7 -77 -2 -125" fill="none" stroke="url(#stem)" stroke-width="8" stroke-linecap="round"/>
- <path d="M-2 -50 C-62 -100 -75 -32 -10 -14 C-2 -22 -1 -35 -2 -50Z" fill="url(#leaf)" stroke="#a3b77a" stroke-opacity=".45" stroke-width="2"/><path d="M-2 -50 Q-34 -45 -11 -17" fill="none" stroke="#c1d19a" stroke-opacity=".45" stroke-width="2"/>
- <path d="M-2 -85 C40 -132 63 -78 4 -49 C-4 -57 -5 -70 -2 -85Z" fill="url(#leaf)" stroke="#a3b77a" stroke-opacity=".4" stroke-width="2"/>
- <g transform="translate(0 -132)"><path d="M-42 12 C-57 -20 -44 -59 -19 -66 C-15 -44 -7 -34 0 -30 C6 -49 17 -64 24 -65 C49 -48 52 -13 38 12 Q0 29 -42 12Z" fill="url(#pink)" stroke="#ffd5df" stroke-opacity=".55" stroke-width="2"/><path d="M-25 9 C-34 -19 -23 -42 -12 -52 C-9 -28 -5 -12 0 2 C4 -18 12 -42 23 -52 C35 -27 30 -4 24 11Z" fill="url(#pink2)" opacity=".9"/><path d="M-42 10 Q0 31 38 10" fill="none" stroke="#a72c58" stroke-opacity=".5" stroke-width="3"/></g></g>
+<linearGradient id="paper" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#f8e8d5"/>
+<stop offset=".48" stop-color="#c6a38f"/>
+<stop offset="1" stop-color="#795b59"/>
+</linearGradient>
+
+<linearGradient id="paper2" x1="0" y1="0" x2="1" y2="0">
+<stop stop-color="#fff0df"/>
+<stop offset="1" stop-color="#b58d7d"/>
+</linearGradient>
+
+<linearGradient id="stem" x1="0" y1="0" x2="1" y2="0">
+<stop stop-color="#243f2b"/>
+<stop offset=".5" stop-color="#88a66b"/>
+<stop offset="1" stop-color="#304b2c"/>
+</linearGradient>
+
+<linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#ffe0e7"/>
+<stop offset=".42" stop-color="#f58eae"/>
+<stop offset="1" stop-color="#c73569"/>
+</linearGradient>
+
+<linearGradient id="pink2" x1="0" y1="0" x2=".8" y2="1">
+<stop stop-color="#fff0ed"/>
+<stop offset=".45" stop-color="#f6a0b5"/>
+<stop offset="1" stop-color="#d84d78"/>
+</linearGradient>
+
+<linearGradient id="leaf" x1="0" y1="0" x2="1" y2="1">
+<stop stop-color="#a6bd7c"/>
+<stop offset=".45" stop-color="#527647"/>
+<stop offset="1" stop-color="#203d2b"/>
+</linearGradient>
+
+<filter id="soft">
+<feGaussianBlur stdDeviation="9"/>
+</filter>
+
+<g id="flower">
+<path d="M0 0 C-4 -35 -7 -77 -2 -125" fill="none" stroke="url(#stem)" stroke-width="8" stroke-linecap="round"/>
+<path d="M-2 -50 C-62 -100 -75 -32 -10 -14 C-2 -22 -1 -35 -2 -50Z" fill="url(#leaf)" stroke="#a3b77a" stroke-opacity=".45" stroke-width="2"/>
+<path d="M-2 -50 Q-34 -45 -11 -17" fill="none" stroke="#c1d19a" stroke-opacity=".45" stroke-width="2"/>
+<path d="M-2 -85 C40 -132 63 -78 4 -49 C-4 -57 -5 -70 -2 -85Z" fill="url(#leaf)" stroke="#a3b77a" stroke-opacity=".4" stroke-width="2"/>
+<g transform="translate(0 -132)">
+<path d="M-42 12 C-57 -20 -44 -59 -19 -66 C-15 -44 -7 -34 0 -30 C6 -49 17 -64 24 -65 C49 -48 52 -13 38 12 Q0 29 -42 12Z" fill="url(#pink)" stroke="#ffd5df" stroke-opacity=".55" stroke-width="2"/>
+<path d="M-25 9 C-34 -19 -23 -42 -12 -52 C-9 -28 -5 -12 0 2 C4 -18 12 -42 23 -52 C35 -27 30 -4 24 11Z" fill="url(#pink2)" opacity=".9"/>
+<path d="M-42 10 Q0 31 38 10" fill="none" stroke="#a72c58" stroke-opacity=".5" stroke-width="3"/>
+</g>
+</g>
 </defs>
-<!-- soft backlight --> <ellipse cx="300" cy="465" rx="220" ry="260" fill="#e85d91" opacity=".12" filter="url(#soft)"/>
-<!-- stems and flowers -->
+
+<ellipse cx="300" cy="465" rx="220" ry="260" fill="#e85d91" opacity=".12" filter="url(#soft)"/>
+
 <g transform="translate(300 765) scale(1.05)"><g class="tulip"><use href="#flower"/></g></g>
 <g transform="translate(225 770) rotate(-19) scale(.88)"><g class="tulip"><use href="#flower"/></g></g>
 <g transform="translate(375 770) rotate(18) scale(.9)"><g class="tulip"><use href="#flower"/></g></g>
@@ -55,24 +111,92 @@ button{border:1px solid #e6a4ba66;background:#1b1018aa;color:#f8dce6;border-radi
 <g transform="translate(195 820) rotate(-23) scale(.63)"><g class="tulip"><use href="#flower"/></g></g>
 <g transform="translate(405 820) rotate(22) scale(.65)"><g class="tulip"><use href="#flower"/></g></g>
 <g transform="translate(300 835) rotate(2) scale(.61)"><g class="tulip"><use href="#flower"/></g></g>
-<!-- bouquet wrap -->
+
 <path d="M85 520 Q185 575 300 570 Q420 570 515 510 L405 900 Q300 970 190 900Z" fill="url(#paper)" stroke="#f5d8c8" stroke-opacity=".65" stroke-width="3"/>
 <path d="M85 520 Q190 650 300 650 Q420 640 515 510 L470 650 Q390 765 300 780 Q205 755 130 650Z" fill="url(#paper2)" opacity=".85"/>
 <path d="M85 520 Q200 630 300 650 Q415 635 515 510" fill="none" stroke="#fff0e4" stroke-width="5" opacity=".8"/>
 <path d="M190 900 Q255 830 300 780 Q345 840 405 900 Q355 960 300 970 Q245 955 190 900Z" fill="#b78d7f" opacity=".65"/>
-<!-- ribbon -->
+
 <path d="M300 785 C255 745 195 755 212 810 C227 850 278 830 300 795 C322 830 375 850 389 810 C405 755 345 745 300 785Z" fill="#e98ca3" stroke="#ffd3d9" stroke-width="4"/>
-<path d="M292 800 Q250 875 240 925 Q280 905 306 820Z" fill="#d76c89" stroke="#ffd3d9" stroke-width="3"/><path d="M310 800 Q350 875 370 920 Q330 908 298 820Z" fill="#f3a7b4" stroke="#ffd3d9" stroke-width="3"/>
+<path d="M292 800 Q250 875 240 925 Q280 905 306 820Z" fill="#d76c89" stroke="#ffd3d9" stroke-width="3"/>
+<path d="M310 800 Q350 875 370 920 Q330 908 298 820Z" fill="#f3a7b4" stroke="#ffd3d9" stroke-width="3"/>
 <ellipse cx="300" cy="792" rx="17" ry="19" fill="#f7b6c3" stroke="#ffe2e7" stroke-width="3"/>
 </svg>
-<section class="copy"><div class="kicker">UN DETALLE ESPECIAL</div><h1>Un ramo para ti</h1><div class="sub">hecho con cariño ♡</div></section>
+
+<section class="copy">
+<div class="kicker">UN DETALLE ESPECIAL</div>
+<h1>Un ramo para ti</h1>
+<div class="sub">hecho con cariño ♡</div>
+</section>
+
 <div class="signature">CRAXKERCITO · 2026</div>
-<audio id="music" loop preload="none"><source src="musica.mp3" type="audio/mpeg"></audio>
+
+<audio id="music" loop preload="none">
+<source src="https://raw.githubusercontent.com/josuerosero/ramo-tulipanes/refs/heads/main/Intoxicados%20-%2003%20Nunca%20Quise%20(Otro%20d%C3%ADa%20en%20el%20planeta%20Tierra).mp3" type="audio/mpeg">
+</audio>
 </main>
+
 <script>
-const c=document.getElementById('stars'),ctx=c.getContext('2d');let w,h,stars=[];
-function resize(){const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);w=r.width;h=r.height;c.width=w*d;c.height=h*d;ctx.setTransform(d,0,0,d,0,0);stars=Array.from({length:75},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.5+.3,a:Math.random()*.6+.15,s:Math.random()*.012+.003}));}
-function draw(){ctx.clearRect(0,0,w,h);for(const p of stars){p.a+=p.s;if(p.a>.8||p.a<.12)p.s*=-1;ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.fillStyle=`rgba(255,218,230,${p.a})`;ctx.fill();}requestAnimationFrame(draw)}resize();new ResizeObserver(resize).observe(c);draw();
-for(let i=0;i<17;i++){const p=document.createElement('i');p.className='petal';p.style.left=Math.random()*100+'%';p.style.animationDuration=(9+Math.random()*12)+'s';p.style.animationDelay=(-Math.random()*18)+'s';p.style.transform=`scale(${.55+Math.random()*.8})`;document.querySelector('.scene').appendChild(p)}
-const audio=document.getElementById('music'),btn=document.getElementById('musicBtn');btn.addEventListener('click',async()=>{if(audio.paused){try{await audio.play();btn.textContent='♫ PAUSAR MÚSICA'}catch(e){btn.textContent='AÑADE musica.mp3'}}else{audio.pause();btn.textContent='♫ ACTIVAR MÚSICA'}});
-</script></body></html>
+const c=document.getElementById('stars'),ctx=c.getContext('2d');
+let w,h,stars=[];
+
+function resize(){
+const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2);
+w=r.width;h=r.height;
+c.width=w*d;c.height=h*d;
+ctx.setTransform(d,0,0,d,0,0);
+stars=Array.from({length:75},()=>({
+x:Math.random()*w,
+y:Math.random()*h,
+r:Math.random()*1.5+.3,
+a:Math.random()*.6+.15,
+s:Math.random()*.012+.003
+}));
+}
+
+function draw(){
+ctx.clearRect(0,0,w,h);
+for(const p of stars){
+p.a+=p.s;
+if(p.a>.8||p.a<.12)p.s*=-1;
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle=`rgba(255,218,230,${p.a})`;
+ctx.fill();
+}
+requestAnimationFrame(draw);
+}
+
+resize();
+new ResizeObserver(resize).observe(c);
+draw();
+
+for(let i=0;i<17;i++){
+const p=document.createElement('i');
+p.className='petal';
+p.style.left=Math.random()*100+'%';
+p.style.animationDuration=(9+Math.random()*12)+'s';
+p.style.animationDelay=(-Math.random()*18)+'s';
+p.style.transform=`scale(${.55+Math.random()*.8})`;
+document.querySelector('.scene').appendChild(p);
+}
+
+const audio=document.getElementById('music');
+const btn=document.getElementById('musicBtn');
+
+btn.addEventListener('click',async()=>{
+if(audio.paused){
+try{
+await audio.play();
+btn.textContent='♫ PAUSAR MÚSICA';
+}catch(e){
+btn.textContent='NO SE PUDO CARGAR LA MÚSICA';
+}
+}else{
+audio.pause();
+btn.textContent='♫ ACTIVAR MÚSICA';
+}
+});
+</script>
+</body>
+</html>
